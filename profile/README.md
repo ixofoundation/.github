@@ -262,7 +262,7 @@ These are the most relevant repos in this organisation when building apps on the
    Utility for resolving chain-registry metadata and active endpoints programmatically.
 
 6. [ixo-Mobile-dev](https://github.com/ixofoundation/ixo-Mobile-dev) (private)  
-   Impacts X mobile wallet application source.
+   IXO mobile wallet application source.
 
 Each repo has its own README and, in many cases, additional docs and example projects.
 
@@ -286,9 +286,9 @@ Where available, follow the contribution guidelines in the target repository. Fo
 Ways to get help and stay in sync:
 
 - Open issues and discussions in the relevant GitHub repo.
-- Join Discord for technical questions, design discussions, and architecture feedback.
-- Use Telegram and X for ecosystem news and broader coordination.
-- Follow IXO on LinkedIn for partnership and product updates.
+- Visit [Qi](https://qi.space) to get first-hand experience of using the IXO Portal and chat with our AI companion.
+- Use [Telegram](https://t.me/ixonetwork) and [X](https://x.com/ixoworld) for ecosystem news and broader coordination.
+- Follow IXO on [LinkedIn](https://www.linkedin.com/company/ixoworld/mycompany/) for partnership and product updates.
 
 If you are building a substantial product or platform on IXO and need deeper support (for example infrastructure, custom domains, or enterprise integration), reach out through the official channels listed on [ixo.world](https://www.ixo.world).
 
