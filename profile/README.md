@@ -1,8 +1,8 @@
-# Welcome to IXO: The Spatial Web of Impacts
+# Welcome to IXO
 
 ## Introduction
 
-Welcome to the IXO World GitHub organization!
+Welcome to the IXO GitHub organization!
 We are building the **Spatial Web of Impacts**, a decentralized Web 3.0 and AI platform for creating, controlling, and interacting with Digital Twin domains that are able to monitor and facilitate verifiable social, environmental, and economic impacts in the real-world.
 
 Our goal is to enable developers, organizations, and innovators to build applications that drive measurable, sustainable outcomes globally.
