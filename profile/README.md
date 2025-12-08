@@ -1,8 +1,6 @@
 # Welcome to IXO
 
-Join us in building and usnig the **Spatial Web of Impacts** — a decentralized Web 3.0 and AI platform for creating, controlling, and interacting with Digital Twin domains for financing, implementing, and monitoring verifiable social, environmental, and economic impacts in the real-world.
-
-Our goal is to enable developers, organizations, and innovators to build applications that drive measurable, sustainable outcomes globally.
+We are building the Spatial Web of Impacts: an open infrastructure for creating and operating Cognitive Digital Twins of real-world systems, so that social, environmental, economic, and climate outcomes can be achieved and verified at internet scale, with more intelligent financing, coordination, governance, and use of data.
 
 - 🌍 **Website**: [IXO.world](https://www.ixo.world)
 - 💼 **Projects & Tools**: [Impacts X Mobile Wallet](https://mobile.impacts.download) | [Impacts Exchange Asset Marketplace](https;//app.impacts.exchange) | [Jambo Wallet for Opera on Android](https://my.jambo.earth)
