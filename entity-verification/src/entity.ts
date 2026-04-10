@@ -66,12 +66,9 @@ export function encodeTxBodyHex(messages: { typeUrl: string; value: any }[]): st
     ],
   ]);
 
-  const txBody = {
-    messages: messages.map((msg) => registry.encodeAsAny(msg.typeUrl, msg.value)),
+  const txBodyBytes = registry.encodeTxBody({
+    messages,
     memo: "",
-  };
-
-  const { TxBody } = require("cosmjs-types/cosmos/tx/v1beta1/tx");
-  const txBodyBytes = TxBody.encode(TxBody.fromPartial(txBody)).finish();
+  });
   return Buffer.from(txBodyBytes).toString("hex");
 }
