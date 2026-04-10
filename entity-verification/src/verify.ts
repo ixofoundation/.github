@@ -14,8 +14,8 @@ import { createSignXClient, loginWithQR, signTransactionWithQR } from "./signing
  * 1. Initialize SignX client with the relayer endpoint
  * 2. Authenticate the relayer operator via QR code login (Impacts X wallet)
  * 3. Query the entity on-chain to validate it exists
- * 4. Validate the logged-in user is the entity's relayer node
- * 5. Compose the MsgUpdateEntityVerified transaction
+ * 4. Validate the config relayerNodeDid matches the entity's on-chain relayer node
+ * 5. Compose the MsgUpdateEntityVerified transaction using the relayer node entity DID
  * 6. Encode the transaction and submit for QR code signing
  * 7. Mobile wallet signs and broadcasts the transaction
  * 8. Return the verification result
@@ -55,15 +55,18 @@ export async function verifyEntity(
     });
     const entity = await queryEntity(config.rpcEndpoint, config.entityDid);
 
-    // Step 4: Validate the signer is the entity's relayer node
-    if (entity.relayerNode && entity.relayerNode !== loginResult.did) {
+    // Step 4: Validate the config relayerNodeDid matches the entity's on-chain relayer node
+    if (entity.relayerNode && entity.relayerNode !== config.relayerNodeDid) {
       throw new Error(
-        `Signer DID (${loginResult.did}) does not match the entity's relayer node ` +
-          `(${entity.relayerNode}). Only the registered relayer node can verify this entity.`
+        `Provided relayer node DID (${config.relayerNodeDid}) does not match the entity's ` +
+          `on-chain relayer node (${entity.relayerNode}). Only the registered relayer node ` +
+          `can verify this entity.`
       );
     }
 
     // Step 5: Compose the verification message
+    // relayerNodeDid = the relayer node entity DID (from config, matches on-chain)
+    // relayerNodeAddress = the wallet address of the signer who controls the relayer node
     onProgress?.({
       step: "composing_transaction",
       message: `Composing MsgUpdateEntityVerified (verified=${entityVerified})...`,
@@ -71,7 +74,7 @@ export async function verifyEntity(
     const msg = composeMsgUpdateEntityVerified({
       entityDid: config.entityDid,
       entityVerified,
-      relayerNodeDid: loginResult.did,
+      relayerNodeDid: config.relayerNodeDid,
       relayerNodeAddress: loginResult.address,
     });
 

@@ -1,7 +1,10 @@
 export interface VerificationConfig {
-  /** The DID of the entity to verify (e.g. "did:ixo:entity/abc123") */
+  /** The DID of the entity to verify (e.g. "did:ixo:entity:706b8dc3e7c9a995dae97658845efd65") */
   entityDid: string;
-  /** The relayer node's message relayer endpoint URL */
+  /** The DID of the relayer node entity that created the entity (e.g. "did:ixo:entity:47d9c64891e77cb8e588d33b83ab3042").
+   *  Must match the relayer_node field stored on-chain for the entity. */
+  relayerNodeDid: string;
+  /** The SignX message relayer endpoint URL */
   relayerEndpoint: string;
   /** The RPC endpoint for the ixo blockchain node */
   rpcEndpoint: string;

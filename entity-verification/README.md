@@ -19,7 +19,7 @@ Verify entities on the ixo blockchain using the `@ixo/impactxclient-sdk` for tra
 │                    │                                             │
 │                    ▼                                             │
 │  4. Query entity on-chain ──► Validate entity exists             │
-│                    │          Validate signer is relayer node     │
+│                    │          Validate relayerNodeDid matches     │
 │                    ▼                                             │
 │  5. Compose MsgUpdateEntityVerified                              │
 │                    │                                             │
@@ -40,7 +40,7 @@ Verify entities on the ixo blockchain using the `@ixo/impactxclient-sdk` for tra
 - Node.js 18+
 - An entity registered on the ixo blockchain
 - The Impacts X mobile wallet (for scanning QR codes)
-- The signer must be the registered **relayer node** for the entity
+- The signer's wallet must control the registered **relayer node entity**
 
 ## Installation
 
@@ -54,14 +54,15 @@ npm install
 ### CLI Usage
 
 ```bash
-npx ts-node src/example.ts <entityDid> <relayerEndpoint> [rpcEndpoint]
+npx ts-node src/example.ts <entityDid> <relayerNodeDid> <relayerEndpoint> [rpcEndpoint]
 ```
 
 ```bash
 # Mainnet example
 npx ts-node src/example.ts \
-  "did:ixo:entity/abc123" \
-  "https://signx-relayer.ixo.world" \
+  "did:ixo:entity:706b8dc3e7c9a995dae97658845efd65" \
+  "did:ixo:entity:47d9c64891e77cb8e588d33b83ab3042" \
+  "https://signx.ixo.world" \
   "https://impacthub.ixo.world/rpc/"
 ```
 
@@ -71,8 +72,9 @@ npx ts-node src/example.ts \
 import { verifyEntity, VerificationConfig, QRCodeData } from "@ixo/entity-verification";
 
 const config: VerificationConfig = {
-  entityDid: "did:ixo:entity/abc123",
-  relayerEndpoint: "https://signx-relayer.ixo.world",
+  entityDid: "did:ixo:entity:706b8dc3e7c9a995dae97658845efd65",
+  relayerNodeDid: "did:ixo:entity:47d9c64891e77cb8e588d33b83ab3042",
+  relayerEndpoint: "https://signx.ixo.world",
   rpcEndpoint: "https://impacthub.ixo.world/rpc/",
   network: "mainnet",
   sitename: "My Verification App",
@@ -114,7 +116,8 @@ function EntityVerifier({ entityDid }: { entityDid: string }) {
     const result = await verifyEntity(
       {
         entityDid,
-        relayerEndpoint: "https://signx-relayer.ixo.world",
+        relayerNodeDid: "did:ixo:entity:47d9c64891e77cb8e588d33b83ab3042",
+        relayerEndpoint: "https://signx.ixo.world",
         rpcEndpoint: "https://impacthub.ixo.world/rpc/",
         network: "mainnet",
         sitename: "My dApp",
@@ -156,6 +159,7 @@ Runs the full verification flow end-to-end.
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `entityDid` | `string` | Yes | DID of the entity to verify |
+| `relayerNodeDid` | `string` | Yes | DID of the relayer node entity (must match on-chain) |
 | `relayerEndpoint` | `string` | Yes | SignX message relayer URL |
 | `rpcEndpoint` | `string` | Yes | ixo blockchain RPC endpoint |
 | `network` | `"mainnet" \| "testnet" \| "devnet"` | Yes | Target network |
@@ -194,7 +198,7 @@ import {
 
 ### Relayer Node Authorization
 
-Only the **relayer node** registered for an entity can update its verification status. When you create an entity with `MsgCreateEntity`, the `relayerNode` field is set. The DID of the wallet that signs the `MsgUpdateEntityVerified` must match this relayer node DID.
+Only the **relayer node** registered for an entity can update its verification status. When you create an entity with `MsgCreateEntity`, the `relayerNode` field is set to a relayer node entity DID. The `MsgUpdateEntityVerified` message must include this relayer node entity DID in the `relayerNodeDid` field, and the transaction must be signed by the account that controls that relayer node entity (the `relayerNodeAddress`).
 
 ### QR Code Signing (SignX)
 

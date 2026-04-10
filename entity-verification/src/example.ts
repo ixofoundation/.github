@@ -2,12 +2,13 @@
  * Example: Verify an entity on ixo world using QR code signing.
  *
  * Usage:
- *   npx ts-node src/example.ts <entityDid> <relayerEndpoint> [rpcEndpoint]
+ *   npx ts-node src/example.ts <entityDid> <relayerNodeDid> <relayerEndpoint> [rpcEndpoint]
  *
  * Example:
  *   npx ts-node src/example.ts \
- *     "did:ixo:entity/abc123" \
- *     "https://signx-relayer.ixo.world" \
+ *     "did:ixo:entity:706b8dc3e7c9a995dae97658845efd65" \
+ *     "did:ixo:entity:47d9c64891e77cb8e588d33b83ab3042" \
+ *     "https://signx.ixo.world" \
  *     "https://impacthub.ixo.world/rpc/"
  */
 
@@ -15,13 +16,16 @@ import * as QRCode from "qrcode";
 import { verifyEntity, VerificationConfig, QRCodeData, VerificationProgress } from "./index";
 
 async function main() {
-  const [entityDid, relayerEndpoint, rpcEndpoint] = process.argv.slice(2);
+  const [entityDid, relayerNodeDid, relayerEndpoint, rpcEndpoint] = process.argv.slice(2);
 
-  if (!entityDid || !relayerEndpoint) {
-    console.error("Usage: npx ts-node src/example.ts <entityDid> <relayerEndpoint> [rpcEndpoint]");
+  if (!entityDid || !relayerNodeDid || !relayerEndpoint) {
+    console.error(
+      "Usage: npx ts-node src/example.ts <entityDid> <relayerNodeDid> <relayerEndpoint> [rpcEndpoint]"
+    );
     console.error("");
     console.error("Arguments:");
     console.error("  entityDid        The DID of the entity to verify");
+    console.error("  relayerNodeDid   The DID of the relayer node entity that controls verification");
     console.error("  relayerEndpoint  The SignX message relayer URL");
     console.error("  rpcEndpoint      The ixo blockchain RPC endpoint (optional)");
     process.exit(1);
@@ -29,6 +33,7 @@ async function main() {
 
   const config: VerificationConfig = {
     entityDid,
+    relayerNodeDid,
     relayerEndpoint,
     rpcEndpoint: rpcEndpoint || "https://impacthub.ixo.world/rpc/",
     network: "mainnet",
@@ -37,10 +42,11 @@ async function main() {
   };
 
   console.log("=== ixo Entity Verification with QR Code Signing ===\n");
-  console.log(`Entity DID:  ${config.entityDid}`);
-  console.log(`Relayer:     ${config.relayerEndpoint}`);
-  console.log(`RPC:         ${config.rpcEndpoint}`);
-  console.log(`Network:     ${config.network}`);
+  console.log(`Entity DID:       ${config.entityDid}`);
+  console.log(`Relayer Node DID: ${config.relayerNodeDid}`);
+  console.log(`SignX Relayer:    ${config.relayerEndpoint}`);
+  console.log(`RPC:              ${config.rpcEndpoint}`);
+  console.log(`Network:          ${config.network}`);
   console.log("");
 
   const result = await verifyEntity(
